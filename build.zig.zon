@@ -1,0 +1,9 @@
+// The first release populates the binary dependencies.
+.{
+    .name = .angle,
+    .version = "0.0.0",
+    .fingerprint = 0x81450980666d64, // Changing this has security and trust implications.
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{},
+    .paths = .{ "build.zig", "build.zig.zon", "README.md", "LICENSE" },
+}

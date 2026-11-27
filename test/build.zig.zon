@@ -1,0 +1,11 @@
+.{
+    .name = .angle_test,
+    .version = "0.0.0",
+    .fingerprint = 0xc477b5deb69ff164,
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{
+        // Set up by scripts/test.sh.
+        .angle = .{ .path = "angle" },
+    },
+    .paths = .{""},
+}

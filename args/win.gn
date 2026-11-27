@@ -1,0 +1,5 @@
+target_os = "win"
+angle_enable_d3d11 = true
+angle_enable_vulkan = false
+# Siso cannot locate the SDK when the build runs on a different drive.
+use_siso = false

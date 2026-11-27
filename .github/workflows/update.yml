@@ -1,0 +1,69 @@
+name: Update
+
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      commit: ${{ steps.update.outputs.commit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # Compare the pin with the latest release tag.
+      - id: update
+        name: Update
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Keep scheduled runs active before GitHub's 60-day inactivity cutoff.
+          if [ "$(git log -1 --format=%ct)" -lt "$(date -d '50 days ago' +%s)" ]; then
+            git commit --quiet --allow-empty -m "Keep the daily check running"
+            git push --quiet origin "HEAD:$GITHUB_REF_NAME"
+          fi
+
+          stable=$(curl -fsS -A angle-zig-check 'https://chromiumdash.appspot.com/fetch_releases?channel=Stable&platform=Mac&num=1')
+          chrome=$(jq -r '.[0].version' <<< "$stable")
+          commit=$(jq -r '.[0].hashes.angle' <<< "$stable")
+          if ! [[ $chrome =~ ^[0-9]+(\.[0-9]+){3}$ && $commit =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Unexpected release data: $stable"
+            exit 1
+          fi
+          source versions.env
+          # Ignore Chrome rollbacks.
+          newest=$(printf '%s\n' "$chrome" "$CHROME_VERSION" | sort -V | tail -n 1)
+          if [ "$chrome" != "$CHROME_VERSION" ] && [ "$newest" = "$chrome" ] && [ "$commit" != "$ANGLE_COMMIT" ]; then
+            # Chrome's third version component identifies the Chromium branch.
+            sed -i -e "s|^CHROME_VERSION=.*|CHROME_VERSION=$chrome|" \
+              -e "s|^ANGLE_BRANCH=.*|ANGLE_BRANCH=chromium/$(cut -d . -f 3 <<< "$chrome")|" \
+              -e "s|^ANGLE_COMMIT=.*|ANGLE_COMMIT=$commit|" versions.env
+            git commit --quiet -am "ANGLE from Chrome $chrome"
+            git push --quiet origin "HEAD:$GITHUB_REF_NAME"
+            source versions.env
+          fi
+
+          latest=$(sed -n 's/^    \.version = "\([^"]*\)",$/v\1/p' build.zig.zon)
+          released=$(git show "$latest:versions.env" 2> /dev/null | sed -n 's/^ANGLE_COMMIT=//p' || true)
+          if [ "$ANGLE_COMMIT" = "$released" ]; then
+            echo "Chrome $chrome brings no newer ANGLE than $latest's"
+          else
+            echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: update
+    if: needs.update.outputs.commit
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build.yml
+    with:
+      release: true
+      ref: ${{ needs.update.outputs.commit }}

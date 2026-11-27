@@ -1,0 +1,12 @@
+is_debug = false
+is_component_build = false
+symbol_level = 0
+treat_warnings_as_errors = false
+
+angle_build_tests = false
+angle_enable_null = false
+angle_enable_cl = false
+angle_enable_gl = false
+angle_enable_swiftshader = false
+
+enable_rust = false

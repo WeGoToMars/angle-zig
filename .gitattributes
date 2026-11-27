@@ -1,0 +1,2 @@
+# LF everywhere, as the scripts run in bash on Windows too.
+* text=auto eol=lf

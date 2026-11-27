@@ -1,0 +1,3 @@
+target_os = "linux"
+angle_enable_vulkan = true
+angle_shared_libvulkan = false

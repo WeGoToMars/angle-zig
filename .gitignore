@@ -1,0 +1,6 @@
+/dist/
+/work/
+/test/angle/
+zig-pkg/
+.zig-cache/
+zig-out/
