@@ -31,7 +31,7 @@ jobs:
       matrix:
         include:
           - { os: macos, runner: macos-26 }
-          - { os: linux, runner: ubuntu-24.04 }
+          - { os: linux, runner: ubuntu-26.04 }
           - { os: windows, runner: windows-2025-vs2026 }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 300
