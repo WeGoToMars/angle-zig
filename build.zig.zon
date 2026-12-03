@@ -1,33 +1,33 @@
 // Written by scripts/zon.py for each release.
 .{
     .name = .angle,
-    .version = "2.1.29410",
+    .version = "2.1.29420",
     .fingerprint = 0x81450980666d64, // Changing this has security and trust implications.
     .minimum_zig_version = "0.17.1",
     .dependencies = .{
         .angle_linux_aarch64 = .{
-            .url = "https://github.com/WeGoToMars/angle-zig/releases/download/v2.1.29410/angle-2.1.29410-linux-aarch64.tar.xz",
-            .hash = "angle_linux_aarch64-2.1.29410-QsPYPEuargC8U_4b3A23MhqtDQ_0uPGRMbz2RsIyU62B",
+            .url = "https://github.com/WeGoToMars/angle-zig/releases/download/v2.1.29420/angle-2.1.29420-linux-aarch64.tar.xz",
+            .hash = "angle_linux_aarch64-2.1.29420-QsPYPKubrgBN1Zqyi_Y1kKULr7mBHji0DJF6mROapMww",
             .lazy = true,
         },
         .angle_linux_x86_64 = .{
-            .url = "https://github.com/WeGoToMars/angle-zig/releases/download/v2.1.29410/angle-2.1.29410-linux-x86_64.tar.xz",
-            .hash = "angle_linux_x86_64-2.1.29410-BE0YlseApQD6hzI3avEo7AjI95hGEy0PVfGMYZFPg-X7",
+            .url = "https://github.com/WeGoToMars/angle-zig/releases/download/v2.1.29420/angle-2.1.29420-linux-x86_64.tar.xz",
+            .hash = "angle_linux_x86_64-2.1.29420-BE0YlveBpQDNEajLkUUTlEfmeS2Xa4g-wHWxudOnN9W_",
             .lazy = true,
         },
         .angle_macos = .{
-            .url = "https://github.com/WeGoToMars/angle-zig/releases/download/v2.1.29410/angle-2.1.29410-macos.tar.xz",
-            .hash = "angle_macos-2.1.29410-krE7A1dD0wDbp5vd_Sq-QV6BAk8WgDiNOyGOLQIxWJdq",
+            .url = "https://github.com/WeGoToMars/angle-zig/releases/download/v2.1.29420/angle-2.1.29420-macos.tar.xz",
+            .hash = "angle_macos-2.1.29420-krE7A1dD0wDZmiIwQkB4LzWc5aMbyVUsd6JtuZmwYwrk",
             .lazy = true,
         },
         .angle_windows_aarch64 = .{
-            .url = "https://github.com/WeGoToMars/angle-zig/releases/download/v2.1.29410/angle-2.1.29410-windows-aarch64.tar.xz",
-            .hash = "angle_windows_aarch64-2.1.29410-cxRQRn3KbQB1gpYN1XDV9bmGLJXZOMG1iXeNHvXih1pL",
+            .url = "https://github.com/WeGoToMars/angle-zig/releases/download/v2.1.29420/angle-2.1.29420-windows-aarch64.tar.xz",
+            .hash = "angle_windows_aarch64-2.1.29420-cxRQRn3ObQBlHLFetAq3xv57IYPqqcWpFIEFaE94k4Bq",
             .lazy = true,
         },
         .angle_windows_x86_64 = .{
-            .url = "https://github.com/WeGoToMars/angle-zig/releases/download/v2.1.29410/angle-2.1.29410-windows-x86_64.tar.xz",
-            .hash = "angle_windows_x86_64-2.1.29410-0KNBjXlMcwA-3dGBlCr3rKccZRxjWyy9ppCkQlMhTlcp",
+            .url = "https://github.com/WeGoToMars/angle-zig/releases/download/v2.1.29420/angle-2.1.29420-windows-x86_64.tar.xz",
+            .hash = "angle_windows_x86_64-2.1.29420-0KNBjXlQcwDmljx6YeRLcxq5DwDGGvO-Fz6h1wmXHiSc",
             .lazy = true,
         },
     },
