@@ -97,7 +97,7 @@ echo null > "$fixture/state"
 # Resume an interrupted first publication using the tagged archive hashes.
 expect_failure env FAIL_UPLOAD=1 scripts/release.sh
 [[ $(remote_git tag) == "$tag" && $(remote_git rev-parse main) == "$BUILT" ]]
-[[ $(grep -c '^- `angle_' "$fixture/notes") == 5 ]]
+[[ $(grep -c '^| `angle_' "$fixture/notes") == 5 ]]
 retry_checkout
 echo changed >> "$archive"
 expect_failure scripts/release.sh
