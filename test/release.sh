@@ -97,7 +97,7 @@ echo null > "$fixture/state"
 # Resume an interrupted first publication using the tagged archive hashes.
 expect_failure env FAIL_UPLOAD=1 scripts/release.sh
 [[ $(remote_git tag) == "$tag" && $(remote_git rev-parse main) == "$BUILT" ]]
-[[ $(grep -c '^| `angle_' "$fixture/notes") == 5 ]]
+[[ $(grep -c '^- `angle_' "$fixture/notes") == 5 ]]
 retry_checkout
 echo changed >> "$archive"
 expect_failure scripts/release.sh
@@ -125,6 +125,6 @@ for file in dist/*/*.tar.xz; do mv "$file" "${file/$version/2.1.43}"; done
 for file in dist/*/version.txt; do echo 2.1.43 > "$file"; done
 echo null > "$fixture/state"
 scripts/release.sh
-grep -Fq "Changes since $tag" "$fixture/notes"
+grep -Fq "View ANGLE commit log](https://chromium.googlesource.com/angle/angle/+log/" "$fixture/notes"
 [[ $(remote_git rev-parse v2.1.43) == "$(remote_git rev-parse main)" ]]
 echo "Release checks passed"

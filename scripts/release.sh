@@ -24,11 +24,11 @@ for target in linux-aarch64 linux-x86_64 macos windows-aarch64 windows-x86_64; d
     [[ $requirement =~ [^[:space:]] ]] || die "Empty requirements: $requires"
     archives+=("$archive")
     case "$target" in
-        linux-*)   platform="Linux, ${target#linux-} | Vulkan" ;;
-        macos)     platform="macOS, aarch64 and x86_64 | Metal" ;;
-        windows-*) platform="Windows, ${target#windows-} | Direct3D 11" ;;
+        linux-*)   platform="Linux, ${target#linux-} · Vulkan" ;;
+        macos)     platform="macOS, aarch64 and x86_64 · Metal" ;;
+        windows-*) platform="Windows, ${target#windows-} · Direct3D 11" ;;
     esac
-    rows+="| \`$package\` | $platform | $requirement |"$'\n'
+    rows+="- \`$package\` ($platform): $requirement"$'\n'
 done
 
 tag=v$version
@@ -69,13 +69,11 @@ if [[ $state == missing ]]; then
     changes=""
     if [[ $previous != "$tag" ]] && git show-ref --verify --quiet "refs/tags/$previous"; then
         previous_commit=$(git show "$previous:versions.env" | sed -n 's/^ANGLE_COMMIT=//p')
-        changes=$'\n\n'"<details>"$'\n'"<summary>Changes since $previous</summary>"$'\n\n'"[View ANGLE commit log](https://chromium.googlesource.com/angle/angle/+log/$previous_commit..$ANGLE_COMMIT)"$'\n\n'"</details>"
+        changes=$'\n\n'"[View ANGLE commit log](https://chromium.googlesource.com/angle/angle/+log/$previous_commit..$ANGLE_COMMIT)"$'\n\n'
     fi
     gh release create "$tag" --draft --verify-tag --title "ANGLE $version · Chrome ${CHROME_VERSION%%.*}" --notes-file - <<EOF
 Chrome $CHROME_VERSION (stable for Mac) ships ANGLE [${ANGLE_COMMIT:0:12}](https://chromium.googlesource.com/angle/angle/+/$ANGLE_COMMIT) on $ANGLE_BRANCH
 
-| Package | Platform | Backend | System requirements |
-|---|---|---|---|
 $rows
 Pin this release with \`zig fetch --save=angle git+$repo#$tag\`. See the [integration example]($repo/blob/$tag/README.md#use-in-a-zig-project).$changes
 EOF
